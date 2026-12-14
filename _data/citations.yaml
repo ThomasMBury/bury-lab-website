@@ -1,0 +1,332 @@
+# DO NOT EDIT, GENERATED AUTOMATICALLY
+
+- id: doi:10.64898/2026.09.08.750287
+  title: Reinforcement learning discovers new mechanisms of reentry in excitable media
+  authors:
+  - Thomas M. Bury
+  - Glisant Plasa
+  - "Jos\xE9 Miguel Romero Sep\xFAlveda"
+  - Nicolas Y. Masse
+  - Valentina Romanelli
+  - Leonardo Sacconi
+  - Emilia Entcheva
+  - Gil Bub
+  publisher: bioRxiv (preprint)
+  date: '2026-09-14'
+  link: https://doi.org/hcw864
+  orcid: 0000-0003-1595-9444
+  plugin: sources.py
+  file: sources.yaml
+- id: doi:10.5194/egusphere-2026-2223
+  title: An Earth system deep learning classifier for tipping point detection
+  authors:
+  - Madleen Grohganz
+  - Thomas M. Bury
+  - Bregje van der Bolt
+  - Gert-Jan Reichart
+  - Rick Hennekam
+  publisher: EGUsphere (preprint)
+  date: '2026-04-23'
+  link: https://doi.org/hcw865
+  orcid: 0000-0003-1595-9444
+  plugin: sources.py
+  file: sources.yaml
+- id: doi:10.1093/jamia/ocaf069
+  title: "Dependence of premature ventricular complexes on heart rate\u2014it\u2019\
+    s not that simple"
+  authors:
+  - Adrien Osakwe
+  - Noah Wightman
+  - Marc W Deyell
+  - Zachary Laksman
+  - Alvin Shrier
+  - Gil Bub
+  - Leon Glass
+  - Thomas M Bury
+  publisher: Journal of the American Medical Informatics Association
+  date: '2025-05-12'
+  link: https://doi.org/hcw866
+  orcid: 0000-0003-1595-9444
+  plugin: orcid.py
+  file: orcid.yaml
+- id: doi:10.1038/s42005-025-02172-4
+  title: Predicting critical transitions with machine learning trained on surrogates
+    of historical data
+  authors:
+  - Zhiqin Ma
+  - Chunhua Zeng
+  - Yi-Cheng Zhang
+  - Thomas M. Bury
+  publisher: Communications Physics
+  date: '2025-06-19'
+  link: https://doi.org/hcw867
+  orcid: 0000-0003-1595-9444
+  plugin: orcid.py
+  file: orcid.yaml
+- id: doi:10.1093/bioinformatics/btae525
+  title: 'FateNet: an integration of dynamical systems and deep learning for cell
+    fate prediction'
+  authors:
+  - Mehrshad Sadria
+  - Thomas M Bury
+  publisher: Bioinformatics
+  date: '2024-08-23'
+  link: https://doi.org/hcw868
+  orcid: 0000-0003-1595-9444
+  plugin: orcid.py
+  file: orcid.yaml
+- id: doi:10.1063/5.0161210
+  title: The inverse problem for cardiac arrhythmias
+  authors:
+  - T. M. Bury
+  - K. Diagne
+  - D. Olshan
+  - L. Glass
+  - A. Shrier
+  - B. B. Lerman
+  - G. Bub
+  publisher: 'Chaos: An Interdisciplinary Journal of Nonlinear Science'
+  date: '2023-12-01'
+  link: https://doi.org/hcw869
+  orcid: 0000-0003-1595-9444
+  plugin: orcid.py
+  file: orcid.yaml
+- id: doi:10.1038/s41467-023-42020-z
+  title: Predicting discrete-time bifurcations with deep learning
+  authors:
+  - Thomas M. Bury
+  - Daniel Dylewsky
+  - Chris T. Bauch
+  - Madhur Anand
+  - Leon Glass
+  - Alvin Shrier
+  - Gil Bub
+  publisher: Nature Communications
+  date: '2023-10-10'
+  link: https://doi.org/g939bb
+  orcid: 0000-0003-1595-9444
+  plugin: sources.py
+  file: sources.yaml
+  image: images/bury_natcomms_23.png
+  description: Editor's Highlight
+  buttons:
+  - type: source
+    text: Code
+    link: https://github.com/ThomasMBury/dl_discrete_bifurcation
+- id: doi:10.1098/rsif.2022.0562
+  title: Universal early warning signals of phase transitions in climate systems
+  authors:
+  - Daniel Dylewsky
+  - Timothy M. Lenton
+  - Marten Scheffer
+  - Thomas M. Bury
+  - Christopher G. Fletcher
+  - Madhur Anand
+  - Chris T. Bauch
+  publisher: Journal of The Royal Society Interface
+  date: '2023-04-01'
+  link: https://doi.org/hcw87b
+  orcid: 0000-0003-1595-9444
+  plugin: orcid.py
+  file: orcid.yaml
+- id: doi:10.21105/joss.05038
+  title: 'ewstools: A Python package for early warning signals of
+
+    bifurcations in time series data'
+  authors:
+  - Thomas M. Bury
+  publisher: Journal of Open Source Software
+  date: '2023-02-11'
+  link: https://doi.org/hcw87c
+  orcid: 0000-0003-1595-9444
+  plugin: orcid.py
+  file: orcid.yaml
+- id: doi:10.1103/PhysRevLett.130.028401
+  title: Rhythms from Two Competing Periodic Sources Embedded in an Excitable Medium
+  authors:
+  - Khady Diagne
+  - Thomas M. Bury
+  - Marc W. Deyell
+  - Zachary Laksman
+  - Alvin Shrier
+  - Gil Bub
+  - Leon Glass
+  publisher: Physical Review Letters
+  date: '2023-01-11'
+  link: https://doi.org/hcw87d
+  orcid: 0000-0003-1595-9444
+  plugin: sources.py
+  file: sources.yaml
+  image: images/diagne_prl_23.png
+  description: Editor's Suggestion
+  buttons:
+  - type: article
+    text: APS Physics
+    link: https://physics.aps.org/articles/v16/2
+  - type: article
+    text: Physics Today
+    link: https://physicstoday.scitation.org/doi/10.1063/PT.3.5193
+- id: doi:10.1073/pnas.2207720119
+  title: 'Deep learning for tipping points: Preprocessing matters'
+  authors:
+  - Fabian Dablander
+  - Thomas M. Bury
+  publisher: Proceedings of the National Academy of Sciences
+  date: '2022-08-16'
+  link: https://doi.org/hcw87f
+  orcid: 0000-0003-1595-9444
+  plugin: orcid.py
+  file: orcid.yaml
+- id: doi:10.1098/rspb.2021.1357
+  title: 'When conflicts get heated, so does the planet: coupled social-climate dynamics
+    under inequality'
+  authors:
+  - Jyler Menard
+  - Thomas M. Bury
+  - Chris T. Bauch
+  - Madhur Anand
+  publisher: 'Proceedings of the Royal Society B: Biological Sciences'
+  date: '2021-09-15'
+  link: https://doi.org/hbkwj6
+  orcid: 0000-0003-1595-9444
+  plugin: orcid.py
+  file: orcid.yaml
+- id: doi:10.1073/pnas.2106140118
+  title: Deep learning for early warning signals of tipping points
+  authors:
+  - Thomas M. Bury
+  - R. I. Sujith
+  - Induja Pavithran
+  - Marten Scheffer
+  - Timothy M. Lenton
+  - Madhur Anand
+  - Chris T. Bauch
+  publisher: Proceedings of the National Academy of Sciences
+  date: '2021-09-20'
+  link: https://doi.org/gmvrsm
+  orcid: 0000-0003-1595-9444
+  plugin: sources.py
+  file: sources.yaml
+  image: images/bury_pnas_21.png
+  description: Finalist, PNAS Cozzarelli Prize
+  buttons:
+  - type: source
+    text: Code
+    link: https://github.com/ThomasMBury/deep-early-warnings-pnas
+  - type: article
+    text: The Independent
+    link: https://www.independent.co.uk/climate-change/news/climate-tipping-points-artificial-intelligence-b1925735.html
+  - type: article
+    text: PNAS commentary
+    link: https://www.pnas.org/doi/10.1073/pnas.2115605118
+- id: doi:10.1063/5.0023987
+  title: Long ECGs reveal rich and robust dynamical regimes in patients with frequent
+    ectopy
+  authors:
+  - T. M. Bury
+  - C. Lerma
+  - G. Bub
+  - Z. Laksman
+  - M. W. Deyell
+  - L. Glass
+  publisher: 'Chaos: An Interdisciplinary Journal of Nonlinear Science'
+  date: '2020-11-01'
+  link: https://doi.org/hcw87g
+  orcid: 0000-0003-1595-9444
+  plugin: orcid.py
+  file: orcid.yaml
+- id: doi:10.1098/rsif.2020.0482
+  title: Detecting and distinguishing tipping points using spectral early warning
+    signals
+  authors:
+  - T. M. Bury
+  - C. T. Bauch
+  - M. Anand
+  publisher: Journal of The Royal Society Interface
+  date: '2020-09-01'
+  link: https://doi.org/gjr2mx
+  orcid: 0000-0003-1595-9444
+  plugin: orcid.py
+  file: orcid.yaml
+- id: doi:10.1371/journal.pcbi.1007000
+  title: Charting pathways to climate change mitigation in a coupled socio-climate
+    model
+  authors:
+  - Thomas M. Bury
+  - Chris T. Bauch
+  - Madhur Anand
+  publisher: PLOS Computational Biology
+  date: '2019-06-06'
+  link: https://doi.org/gjhc8s
+  orcid: 0000-0003-1595-9444
+  plugin: orcid.py
+  file: orcid.yaml
+- id: doi:10.1073/pnas.1704093114
+  title: Critical dynamics in population vaccinating behavior
+  authors:
+  - A. Demetri Pananos
+  - Thomas M. Bury
+  - Clara Wang
+  - Justin Schonfeld
+  - Sharada P. Mohanty
+  - Brendan Nyhan
+  - "Marcel Salath\xE9"
+  - Chris T. Bauch
+  publisher: Proceedings of the National Academy of Sciences
+  date: '2017-12-11'
+  link: https://doi.org/gcrz57
+  orcid: 0000-0003-1595-9444
+  plugin: orcid.py
+  file: orcid.yaml
+- id: doi:10.1161/circresaha.125.328073
+  title: T-World Virtual Human Cardiomyocyte. I. Development, Validation, and Cell
+    Arrhythmogenesis
+  authors:
+  - Jakub Tomek
+  - Maxx Holmes
+  - Thomas Bury
+  - Marketa Tomkova
+  - Heeseung Jo
+  - Norbert Nagy
+  - Ambre Bertrand
+  - Alfonso Bueno-Orovio
+  - Michael A. Colman
+  - Blanca Rodriguez
+  - Donald M. Bers
+  - Jordi Heijman
+  publisher: Circulation Research
+  date: '2026-05-08'
+  link: https://doi.org/hcw87h
+  plugin: sources.py
+  file: sources.yaml
+- id: doi:10.1371/journal.pcbi.1013935
+  title: Phase resetting in human stem cell derived cardiomyocytes explains complex
+    cardiac arrhythmias
+  authors:
+  - Khady Diagne
+  - Thomas M. Bury
+  - Morgan E. Pettebone
+  - Marc W. Deyell
+  - Zachary Laksman
+  - Alvin Shrier
+  - Leon Glass
+  - Gil Bub
+  - Emilia Entcheva
+  publisher: PLOS Computational Biology
+  date: '2026-02-04'
+  link: https://doi.org/hcw87j
+  plugin: sources.py
+  file: sources.yaml
+- id: arxiv:2509.02201
+  title: Prospects for acoustically monitoring ecosystem tipping points
+  authors:
+  - Neel P. Le Penru
+  - Thomas M. Bury
+  - Sarab S. Sethi
+  - Robert M. Ewers
+  - Lorenzo Picinali
+  publisher: arXiv (preprint)
+  date: '2025-09-04'
+  link: https://arxiv.org/abs/2509.02201
+  plugin: sources.py
+  file: sources.yaml

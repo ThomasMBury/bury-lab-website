@@ -1,0 +1,60 @@
+# Publications come from ORCID automatically (see orcid.yaml).
+# Use this file to add papers missing from ORCID, hide duplicates, or add buttons.
+
+# --- papers not on ORCID yet
+- id: doi:10.1161/circresaha.125.328073
+- id: doi:10.1371/journal.pcbi.1013935
+- id: arxiv:2509.02201
+  publisher: arXiv (preprint)
+
+# --- clearer names for preprint servers
+- id: doi:10.64898/2026.09.08.750287
+  publisher: bioRxiv (preprint)
+- id: doi:10.5194/egusphere-2026-2223
+  publisher: EGUsphere (preprint)
+
+# --- preprints hidden because the published version is listed
+- id: doi:10.1101/2025.03.24.645031
+  remove: true
+- id: doi:10.1101/2025.09.24.678279
+  remove: true
+- id: doi:10.22541/au.171613090.02057123/v1
+  remove: true
+- id: doi:10.22541/au.171613090.02057123/v2
+  remove: true
+- id: doi:10.1101/2024.01.16.575913
+  remove: true
+
+# --- selected papers: image, note and buttons
+- id: doi:10.1073/pnas.2106140118
+  image: images/bury_pnas_21.png
+  description: Finalist, PNAS Cozzarelli Prize
+  buttons:
+    - type: source
+      text: Code
+      link: https://github.com/ThomasMBury/deep-early-warnings-pnas
+    - type: article
+      text: The Independent
+      link: https://www.independent.co.uk/climate-change/news/climate-tipping-points-artificial-intelligence-b1925735.html
+    - type: article
+      text: PNAS commentary
+      link: https://www.pnas.org/doi/10.1073/pnas.2115605118
+
+- id: doi:10.1038/s41467-023-42020-z
+  image: images/bury_natcomms_23.png
+  description: Editor's Highlight
+  buttons:
+    - type: source
+      text: Code
+      link: https://github.com/ThomasMBury/dl_discrete_bifurcation
+
+- id: doi:10.1103/PhysRevLett.130.028401
+  image: images/diagne_prl_23.png
+  description: Editor's Suggestion
+  buttons:
+    - type: article
+      text: APS Physics
+      link: https://physics.aps.org/articles/v16/2
+    - type: article
+      text: Physics Today
+      link: https://physicstoday.scitation.org/doi/10.1063/PT.3.5193

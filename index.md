@@ -1,0 +1,68 @@
+---
+title: Home
+---
+
+# Anticipating tipping points
+
+Hearts, ecosystems and the climate can all change suddenly, often with little visible warning.
+The Bury Lab develops mathematics and machine learning to understand these transitions and to detect them before they happen.
+We are based in the [Department of Mathematics](https://mathdept.ucr.edu/) at the University of California, Riverside.
+
+{% include button.html link="research" text="Our research" icon="fa-solid fa-arrow-right" flip=true %}
+{% include button.html link="join" text="Join the lab" icon="fa-solid fa-user-plus" %}
+{:.center}
+
+{% include section.html %}
+
+## What we work on
+
+{% capture text %}
+How can we tell that a system is close to a sudden change? We combine the theory of bifurcations with deep learning to build early warning signals that work across very different systems.
+
+{% include button.html link="research/#early-warning-signals" text="Early warning signals" icon="fa-solid fa-arrow-right" flip=true style="bare" %}
+{% endcapture %}
+{% include feature.html image="images/theme-tipping.png" link="research/#early-warning-signals" title="Early warning signals for tipping points" text=text %}
+
+{% capture text %}
+Dangerous heart rhythms are changes in the dynamics of an excitable medium. With cardiologists and physiologists, we use mathematical models and patient recordings to explain how arrhythmias arise.
+
+{% include button.html link="research/#cardiac-dynamics" text="Cardiac dynamics" icon="fa-solid fa-arrow-right" flip=true style="bare" %}
+{% endcapture %}
+{% include feature.html image="images/theme-cardiac.jpg" link="research/#cardiac-dynamics" title="Dynamics of cardiac arrhythmia" flip=true text=text %}
+
+{% capture text %}
+Human behavior shapes the climate and the spread of disease, and responds to them in turn. We model these feedbacks to understand how social change alters the path a system takes.
+
+{% include button.html link="research/#human-environment-systems" text="Human-environment systems" icon="fa-solid fa-arrow-right" flip=true style="bare" %}
+{% endcapture %}
+{% include feature.html image="images/theme-climate.png" link="research/#human-environment-systems" title="Human-environment systems" text=text %}
+
+{% include section.html %}
+
+## Selected papers
+
+{% include citation.html lookup="doi:10.1073/pnas.2106140118" style="rich" %}
+{% include citation.html lookup="doi:10.1038/s41467-023-42020-z" style="rich" %}
+{% include citation.html lookup="doi:10.1103/PhysRevLett.130.028401" style="rich" %}
+
+{% include button.html link="publications" text="All publications" icon="fa-solid fa-arrow-right" flip=true style="bare" %}
+{:.center}
+
+{% include section.html %}
+
+## Highlights
+
+- **September 2026:** New preprint, [Reinforcement learning discovers new mechanisms of reentry in excitable media](https://doi.org/10.64898/2026.09.08.750287).
+- **May 2026:** T-World, a virtual human heart cell, is [published in _Circulation Research_](https://doi.org/10.1161/circresaha.125.328073).
+- **April 2026:** Thomas Bury was an invited scientist at the Kavli Institute for Theoretical Physics program on the multi-scale physics of the heart.
+- **February 2026:** Our paper on phase resetting in stem cell derived cardiomyocytes is [published in _PLOS Computational Biology_](https://doi.org/10.1371/journal.pcbi.1013935).
+
+{% include section.html dark=true background="images/background.jpg" %}
+
+## The mathematics of tipping points
+
+For a general introduction to the ideas behind our work, watch Thomas Bury's TEDx talk.
+
+{% include button.html link="https://www.youtube.com/watch?v=pfm7OqBVA6I" text="Watch the talk" icon="fa-brands fa-youtube" %}
+{% include button.html link="talks" text="More talks" icon="fa-solid fa-arrow-right" flip=true style="bare" %}
+{:.center}

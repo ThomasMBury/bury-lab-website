@@ -1,0 +1,29 @@
+- title: ewstools
+  subtitle: Python package
+  group: featured
+  image: images/theme-tipping.png
+  link: https://github.com/ThomasMBury/ewstools
+  description: Compute early warning signals of bifurcations in time series data, including deep learning classifiers. Published in the _Journal of Open Source Software_.
+  tags: [tipping points, python]
+
+- title: T-World Online
+  subtitle: Web app
+  group: featured
+  image: images/theme-cardiac.jpg
+  link: https://t-world-simulator-multipage-production.up.railway.app/
+  description: Run simulations of T-World, a computational model of the human ventricular cardiomyocyte, in your browser.
+  tags: [cardiac dynamics, web app]
+
+- title: ECG dashboard
+  subtitle: Code and tutorial
+  image: images/ecg-dashboard.png
+  link: https://github.com/ThomasMBury/ecg-dashboard
+  description: Stream and plot long-term ECG recordings from 11,000 patients in the Icentia11k database on PhysioNet.
+  tags: [cardiac dynamics, python]
+
+- title: Restitution curve explorer
+  subtitle: Code
+  image: images/restitution-cobweb.png
+  link: https://github.com/ThomasMBury/restitution-cobweb
+  description: Explore the dynamics of a periodically paced cardiac cell from the shape of its restitution curve.
+  tags: [cardiac dynamics, python]
