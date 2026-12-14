@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardiac restitution — cobweb plot and alternans</title>
+<!-- JavaScript version of https://github.com/ThomasMBury/restitution-cobweb -->
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<link rel="stylesheet" href="shared.css">
+<style>#pSeq { grid-column: 1 / -1; height: 280px; }</style>
+</head>
+<body>
+  <h2>Cardiac restitution — cobweb plot and alternans</h2>
+  <div class="subtitle">
+    APD<sub>i+1</sub> = f(N&middot;t<sub>s</sub> &minus; APD<sub>i</sub>), &nbsp;
+    f(DI) = a / (1 + e<sup>&minus;(DI &minus; x<sub>0</sub>)/b</sup>)
+  </div>
+
+  <div id="layout">
+    <div id="controls">
+      <h4>Pacing</h4>
+      <div class="control" data-id="ts"    data-min="100" data-max="500" data-step="1" data-value="300"><span class="name">Pacing interval, t<sub>s</sub> (ms)</span></div>
+      <div class="control" data-id="apd0"  data-min="0"   data-max="250" data-step="1" data-value="150"><span class="name">Initial APD (ms)</span></div>
+      <div class="control" data-id="nmax"  data-min="0"   data-max="100" data-step="1" data-value="40"><span class="name">Number of beats</span></div>
+
+      <h4>Restitution curve</h4>
+      <div class="control" data-id="a"     data-min="100" data-max="300" data-step="0.1" data-value="224"><span class="name">Maximum APD, a (ms)</span></div>
+      <div class="control" data-id="b"     data-min="1"   data-max="100" data-step="0.1" data-value="31.5"><span class="name">Width parameter, b (ms)</span></div>
+      <div class="control" data-id="x0"    data-min="-50" data-max="50"  data-step="0.1" data-value="11"><span class="name">Midpoint, x<sub>0</sub> (ms)</span></div>
+      <div class="control" data-id="theta" data-min="-20" data-max="20"  data-step="1"   data-value="0"><span class="name">Refractory threshold, &theta; (ms)</span></div>
+    </div>
+
+    <div id="plots">
+      <div class="plot" id="pRest"></div>
+      <div class="plot" id="pCob"></div>
+      <div class="plot" id="pSeq"></div>
+    </div>
+  </div>
+
+<script src="shared.js"></script>
+<script>
+// ---------------------------------------------------------------------------
+// Model
+// ---------------------------------------------------------------------------
+// Restitution curve: action potential duration (APD) after a rest of length DI
+const restitution = (di, p) => p.a / (1 + Math.exp(-(di - p.x0) / p.b));
+
+// Smallest N such that N*ts - APD > theta. N > 1 means that stimuli arriving
+// before the cell has recovered are skipped (block).
+function stimulusNumber(apd, p) {
+  let n = 1;
+  while (n * p.ts - apd <= p.theta) n++;
+  return n;
+}
+
+const nextApd = (apd, p) => restitution(stimulusNumber(apd, p) * p.ts - apd, p);
+
+function trajectory(p) {
+  const traj = [p.apd0];
+  for (let i = 0; i < p.nmax; i++) traj.push(nextApd(traj[i], p));
+  return traj;
+}
+
+// Long-term behaviour: period of the cycle, and stimuli skipped on each beat
+function longTerm(p) {
+  let x = p.apd0;
+  for (let i = 0; i < 5000; i++) x = nextApd(x, p);
+  const cycle = [x];
+  for (let k = 1; k <= 16; k++) {
+    x = nextApd(x, p);
+    if (Math.abs(x - cycle[0]) < 0.01) return { cycle, blocks: cycle.map(v => stimulusNumber(v, p) - 1) };
+    cycle.push(x);
+  }
+  return null;
+}
+
+function describe(p) {
+  const lt = longTerm(p);
+  if (!lt) return '<b>Long-term rhythm:</b> no periodic pattern with period 16 or less';
+  const list = lt.cycle.map(v => v.toFixed(0)).join(', ');
+  const rhythm = lt.cycle.length === 1 ? `constant APD of ${list} ms`
+    : lt.cycle.length === 2 ? `alternans, APD alternates between ${list.replace(',', ' and')} ms`
+    : `repeats every ${lt.cycle.length} beats (APD ${list} ms)`;
+  const skipped = lt.blocks.reduce((s, v) => s + v, 0), total = skipped + lt.blocks.length;
+  return `<b>Long-term rhythm:</b> ${rhythm}` +
+    (skipped ? `<br><b>Block:</b> ${skipped} of every ${total} stimuli fail to produce an action potential` : '');
+}
+
+// ---------------------------------------------------------------------------
+// Controls: build a slider + number box for every .control[data-id]
+// ---------------------------------------------------------------------------
+const P = {};
+document.querySelectorAll('.control[data-id]').forEach(div => {
+  const { id, min, max, step, value } = div.dataset;
+  const attrs = `min="${min}" max="${max}" step="${step}" value="${value}"`;
+  div.innerHTML = `
+    <label>${div.querySelector('.name').outerHTML}<input type="number" id="${id}Val" ${attrs}></label>
+    <input type="range" id="${id}" ${attrs}>`;
+  P[id] = parseFloat(value);
+  const slider = document.getElementById(id), box = document.getElementById(id + 'Val');
+  slider.addEventListener('input', () => { box.value = slider.value; P[id] = parseFloat(slider.value); update(); });
+  // The slider clamps typed values to the allowed range
+  box.addEventListener('change', () => {
+    if (box.value !== '') slider.value = box.value;
+    box.value = slider.value; P[id] = parseFloat(slider.value); update();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Plotting
+// ---------------------------------------------------------------------------
+const BLUE = '#1f5fbf', ORANGE = '#e69500';
+const config = { responsive: true, displaylogo: false };
+const layout = (title, xTitle, yTitle, xRange, yRange) => ({
+  title: { text: title, font: { size: 15 } },
+  margin: { l: 60, r: 16, t: 40, b: 48 },
+  xaxis: { title: { text: xTitle }, zeroline: false, range: xRange },
+  yaxis: { title: { text: yTitle }, zeroline: false, range: yRange },
+  showlegend: false, paper_bgcolor: '#fff', plot_bgcolor: '#fff',
+});
+
+function update() {
+  const traj = trajectory(P);
+  const top = Math.max(250, P.a * 1.1);
+
+  // Restitution curve, with the rest intervals visited by the trajectory
+  const di = Array.from({ length: 551 }, (_, i) => i - 150);
+  const visited = traj.slice(0, -1).map(v => stimulusNumber(v, P) * P.ts - v);
+  Plotly.react('pRest', [
+    { x: di, y: di.map(d => restitution(d, P)), mode: 'lines', line: { color: BLUE, width: 2.5 }, name: 'f(DI)' },
+    { x: visited, y: traj.slice(1), mode: 'markers', marker: { color: ORANGE, size: 6 }, name: 'beats' },
+  ], layout('Restitution curve', 'diastolic interval, DI (ms)', 'APD (ms)', [-150, 400], [0, top]), config);
+
+  // Map, broken where the number of skipped stimuli changes
+  const mx = [], my = [];
+  let prev = null;
+  for (let v = 0; v <= top; v += top / 1500) {
+    const n = stimulusNumber(v, P);
+    if (prev !== null && n !== prev) { mx.push(v); my.push(null); }
+    mx.push(v); my.push(nextApd(v, P)); prev = n;
+  }
+  const cx = [traj[0]], cy = [0];
+  for (let i = 0; i < traj.length - 1; i++) { cx.push(traj[i], traj[i + 1]); cy.push(traj[i + 1], traj[i + 1]); }
+  Plotly.react('pCob', [
+    { x: [0, top], y: [0, top], mode: 'lines', line: { color: '#999', width: 1, dash: 'dash' }, hoverinfo: 'skip' },
+    { x: mx, y: my, mode: 'lines', line: { color: '#000', width: 2 }, name: 'map' },
+    { x: cx, y: cy, mode: 'lines', line: { color: ORANGE, width: 1.3 }, name: 'trajectory' },
+  ], layout('Cobweb plot', 'current APD (ms)', 'next APD (ms)', [0, top], [0, top]), config);
+
+  Plotly.react('pSeq', [
+    { x: traj.map((_, i) => i), y: traj, mode: 'lines+markers', line: { color: BLUE, width: 1.3 }, marker: { size: 5 } },
+  ], layout('APD sequence', 'beat', 'APD (ms)', [-0.5, Math.max(P.nmax, 1) + 0.5], [0, top]), config);
+
+  if (window.onDemoUpdate) window.onDemoUpdate();
+}
+
+setupDemo({
+  primary: ['ts', 'b'],
+  update,
+  status: () => describe(P),
+  presets: [
+    { label: '1:1 rhythm', set: {},
+      note: 'At a pacing interval of 300 ms, the diastolic intervals lie on the flat part of the restitution curve, and the APD converges to a constant value.' },
+    { label: 'Alternans', set: { ts: 230 },
+      note: 'At a shorter pacing interval, the diastolic intervals fall on the steep part of the curve. A long APD leaves a short diastolic interval, which produces a short APD, and vice versa. The transition to alternans is a <i>period-doubling bifurcation</i>.' },
+    { label: '2:1 block', set: { ts: 200 },
+      note: 'At a still shorter pacing interval, alternate stimuli arrive before the cell has recovered and do not produce an action potential.' },
+    { label: 'Reduced slope', set: { ts: 230, b: 60 },
+      note: 'The pacing interval is the same as for alternans, but the restitution curve is less steep. Alternans no longer occurs. Reducing the slope of the restitution curve has been studied as an antiarrhythmic strategy.' },
+  ],
+  reading: '<b>Interpretation.</b> Orange points on the restitution curve mark the beats in the simulation. The cobweb plot shows the corresponding map from one APD to the next: a fixed point corresponds to a constant APD, and a period-2 orbit corresponds to alternans.',
+});
+</script>
+</body>
+</html>

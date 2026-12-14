@@ -17,12 +17,3 @@ We release our methods as open-source software, so that others can use them, che
 ## Featured
 
 {% include list.html component="card" data="projects" filter="group == 'featured'" %}
-
-ECG image: record 52, [Sudden Cardiac Death Holter Database](https://physionet.org/content/sddb/), PhysioNet.
-{:.center}
-
-{% include section.html %}
-
-## More tools
-
-{% include list.html component="card" data="projects" filter="!group" %}
