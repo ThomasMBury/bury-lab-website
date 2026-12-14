@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>May harvesting model — early warning signals</title>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+  <h2>Critical transition in a harvested population</h2>
+  <div class="subtitle">
+    dV/dt = rV(1 &minus; V/K) &minus; 0.1&middot;h&middot;V<sup>2</sup>/(V<sub>0</sub><sup>2</sup> + V<sup>2</sup>) + &sigma;&xi;(t)
+  </div>
+
+  <div id="layout">
+    <div id="controls">
+      <h4>Model</h4>
+      <div class="control" data-id="r"     data-min="0.05" data-max="1"   data-step="0.001" data-value="0.3333"><span class="name">r</span></div>
+      <div class="control" data-id="K"     data-min="5"    data-max="50"  data-step="0.1"   data-value="25"><span class="name">K</span></div>
+      <div class="control" data-id="V0"    data-min="0.5"  data-max="10"  data-step="0.01"  data-value="3"><span class="name">V<sub>0</sub></span></div>
+
+      <h4>Simulation</h4>
+      <div class="control" data-id="sigma"  data-min="0"   data-max="2"    data-step="0.01" data-value="0.3"><span class="name">Noise amplitude, &sigma;</span></div>
+      <div class="control" data-id="hStart" data-min="0"   data-max="40"   data-step="0.1"  data-value="15"><span class="name">Initial harvest rate, h<sub>start</sub></span></div>
+      <div class="control" data-id="hEnd"   data-min="0"   data-max="40"   data-step="0.1"  data-value="24"><span class="name">Final harvest rate, h<sub>end</sub></span></div>
+      <div class="control" data-id="tMax"   data-min="100" data-max="2000" data-step="10"   data-value="1000"><span class="name">t<sub>max</sub></span></div>
+      <button id="reseed">New noise realization</button>
+
+      <h4>Early warning signals</h4>
+      <div class="control" data-id="span" data-min="0.02" data-max="1"   data-step="0.01" data-value="0.2"><span class="name">Smoothing span</span></div>
+      <div class="control" data-id="rw"   data-min="0.05" data-max="1"   data-step="0.01" data-value="0.5"><span class="name">Rolling window</span></div>
+      <div class="control" data-id="tEws" data-min="20"   data-max="500" data-step="1"    data-value="350"><span class="name">Signals up to time</span></div>
+      <label class="check"><input type="checkbox" id="trackFold" checked> Set to bifurcation time</label>
+
+      <div id="info"></div>
+    </div>
+
+    <div id="plots">
+      <div class="plot" id="pBif"></div>
+      <div class="plot" id="pTraj"></div>
+      <div class="plot" id="pVar"></div>
+      <div class="plot" id="pAc"></div>
+    </div>
+  </div>
+
+<script src="shared.js"></script>
+<script>
+// ---------------------------------------------------------------------------
+// Controls: build a slider + number box for every .control[data-id]
+// ---------------------------------------------------------------------------
+const P = {};
+const HINTS = {
+  span: v => `fraction of the data used (≈ ${(v * P.tEws).toFixed(0)} time units)`,
+  rw: v => `fraction of the data used (≈ ${(v * P.tEws).toFixed(0)} time units)`,
+};
+
+document.querySelectorAll('.control[data-id]').forEach(div => {
+  const id = div.dataset.id;
+  const nameHTML = div.querySelector('.name').outerHTML;
+  const attrs = `min="${div.dataset.min}" max="${div.dataset.max}" step="${div.dataset.step}" value="${div.dataset.value}"`;
+  div.innerHTML = `
+    <label>${nameHTML}<input type="number" id="${id}Val" ${attrs}></label>
+    <input type="range" id="${id}" ${attrs}>
+    ${HINTS[id] ? `<div class="hint" id="${id}Hint"></div>` : ''}`;
+  P[id] = parseFloat(div.dataset.value);
+  const slider = document.getElementById(id);
+  const box = document.getElementById(id + 'Val');
+  slider.addEventListener('input', () => { box.value = slider.value; setParam(id, slider.value); });
+  box.addEventListener('change', () => { slider.value = box.value; setParam(id, box.value); });
+});
+
+function setParam(id, value) {
+  const oldTMax = P.tMax;
+  P[id] = parseFloat(value);
+  const track = document.getElementById('trackFold');
+  // Moving the EWS cutoff by hand stops it tracking the bifurcation time
+  if (id === 'tEws') track.checked = false;
+  if (id === 'tMax') {
+    for (const el of [document.getElementById('tEws'), document.getElementById('tEwsVal')]) el.max = P.tMax;
+    // When not tracking, keep the cutoff at the same fraction of tMax
+    if (!track.checked) setTEws(P.tEws * P.tMax / oldTMax);
+  }
+  update();
+}
+
+function setTEws(v) {
+  P.tEws = Math.min(Math.max(Math.round(v), 20), P.tMax);
+  document.getElementById('tEws').value = P.tEws;
+  document.getElementById('tEwsVal').value = P.tEws;
+}
+
+document.getElementById('trackFold').addEventListener('change', update);
+
+function updateHints() {
+  for (const id in HINTS) document.getElementById(id + 'Hint').textContent = HINTS[id](P[id]);
+}
+
+let seed = 1;
+document.getElementById('reseed').addEventListener('click', () => { seed = (Math.random() * 2 ** 31) | 0; update(); });
+
+// ---------------------------------------------------------------------------
+// Model
+// ---------------------------------------------------------------------------
+function f(V, h) {
+  return P.r * V * (1 - V / P.K) - 0.1 * h * V * V / (P.V0 ** 2 + V * V);
+}
+function dfdV(V, h) {
+  const s = P.V0 ** 2 + V * V;
+  return P.r * (1 - 2 * V / P.K) - 0.1 * h * 2 * V * P.V0 ** 2 / (s * s);
+}
+// Non-trivial equilibria satisfy h = hOfV(V)
+function hOfV(V) {
+  return 10 * P.r * (1 - V / P.K) * (P.V0 ** 2 + V * V) / V;
+}
+
+// Bifurcation curve, split into stable / unstable segments, plus fold points
+function bifurcation() {
+  const n = 2000, Vmin = 1e-3;
+  const stable = { h: [], V: [] }, unstable = { h: [], V: [] }, folds = [];
+  let prevStable = null, prev = null;
+  for (let i = 0; i <= n; i++) {
+    const V = Vmin + (P.K - Vmin) * i / n;
+    const h = hOfV(V);
+    const st = dfdV(V, h) < 0;
+    if (prevStable !== null && st !== prevStable) {
+      folds.push({ h: (h + prev.h) / 2, V: (V + prev.V) / 2 });
+      // End the previous segment at this point (so the curve is continuous
+      // across the fold), then break the line with a null
+      const done = prevStable ? stable : unstable;
+      done.h.push(h, null);
+      done.V.push(V, null);
+    }
+    const cur = st ? stable : unstable;
+    cur.h.push(h);
+    cur.V.push(V);
+    prevStable = st; prev = { h, V };
+  }
+  return { stable, unstable, folds };
+}
+
+// Largest positive root of f(V)/V = 0 — the upper (stable) equilibrium at h
+function upperEquilibrium(h) {
+  const g = V => P.r * (1 - V / P.K) - 0.1 * h * V / (P.V0 ** 2 + V * V);
+  const n = 2000;
+  let hi = P.K, ghi = g(hi);
+  if (ghi >= 0) return P.K;
+  for (let i = n - 1; i >= 1; i--) {
+    const lo = P.K * i / n, glo = g(lo);
+    if (glo >= 0) {
+      let a = lo, b = hi;
+      for (let k = 0; k < 60; k++) { const m = (a + b) / 2; (g(m) >= 0 ? (a = m) : (b = m)); }
+      return (a + b) / 2;
+    }
+    hi = lo;
+  }
+  return P.K;
+}
+
+// Seeded standard normal generator (mulberry32 + Box–Muller)
+function makeRandn(s) {
+  let a = s >>> 0;
+  const u = () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  let spare = null;
+  return () => {
+    if (spare !== null) { const z = spare; spare = null; return z; }
+    let u1 = 0; while (u1 === 0) u1 = u();
+    const rad = Math.sqrt(-2 * Math.log(u1)), th = 2 * Math.PI * u();
+    spare = rad * Math.sin(th);
+    return rad * Math.cos(th);
+  };
+}
+
+// Euler–Maruyama with h ramped linearly from hStart to hEnd over [0, tMax].
+// Integrate with dt = 0.01, record every 1 time unit.
+function simulate() {
+  const dt = 0.01, stepsPerSample = 100;
+  const nSamples = Math.round(P.tMax);
+  const randn = makeRandn(seed);
+  const sq = P.sigma * Math.sqrt(dt);
+  const hAt = t => P.hStart + (P.hEnd - P.hStart) * t / P.tMax;
+  const t = new Float64Array(nSamples + 1);
+  const V = new Float64Array(nSamples + 1);
+  const H = new Float64Array(nSamples + 1);
+  let v = upperEquilibrium(P.hStart);
+  t[0] = 0; V[0] = v; H[0] = P.hStart;
+  for (let i = 1; i <= nSamples; i++) {
+    for (let k = 0; k < stepsPerSample; k++) {
+      const time = (i - 1) + k * dt;
+      v += f(v, hAt(time)) * dt + sq * randn();
+      if (v < 0) v = 0;  // population cannot go negative
+    }
+    t[i] = i; V[i] = v; H[i] = hAt(i);
+  }
+  return { t, V, H };
+}
+
+// ---------------------------------------------------------------------------
+// EWS — a direct port of the ewstools (v2.1) methods used here:
+//   TimeSeries(data, transition=tEws).detrend("Lowess", span)
+//   .compute_var(rolling_window) / .compute_auto(rolling_window, lag=1)
+//   .compute_ktau()
+// Span and rolling window are fractions of the pre-transition data length.
+// EWS-BEGIN
+// ---------------------------------------------------------------------------
+
+// statsmodels.nonparametric.lowess(y, x, frac, it=3, delta=0) for sorted,
+// distinct x: local linear fits with tricube weights over the k = frac*n
+// nearest points, then `it` robustifying passes with bisquare weights on
+// the residuals (scaled by 6 * median |residual|)
+function lowess(x, y, frac, it = 3) {
+  const n = x.length;
+  const k = Math.min(Math.max(Math.floor(frac * n + 1e-10), 2), n);
+  const fit = new Float64Array(n), w = new Float64Array(n);
+  const robust = new Float64Array(n).fill(1);
+  for (let iter = 0; iter <= it; iter++) {
+    let left = 0, right = k;
+    for (let i = 0; i < n; i++) {
+      const xv = x[i];
+      while (right < n && xv > (x[left] + x[right]) / 2) { left++; right++; }
+      const radius = Math.max(xv - x[left], x[right - 1] - xv);
+      let sw = 0, nonzero = 0;
+      for (let j = left; j < right; j++) {
+        const d = Math.abs(x[j] - xv) / radius;
+        const c = 1 - d * d * d;
+        w[j] = c * c * c * robust[j];
+        sw += w[j];
+        if (w[j] > 1e-12) nonzero++;
+      }
+      if (nonzero < 2) { fit[i] = y[i]; continue; }
+      let xbar = 0;
+      for (let j = left; j < right; j++) { w[j] /= sw; xbar += w[j] * x[j]; }
+      let sxx = 0;
+      for (let j = left; j < right; j++) sxx += w[j] * (x[j] - xbar) ** 2;
+      sxx = Math.max(sxx, 1e-12);
+      let yf = 0;
+      for (let j = left; j < right; j++) yf += w[j] * (1 + (xv - xbar) * (x[j] - xbar) / sxx) * y[j];
+      fit[i] = yf;
+    }
+    if (iter === it) break;
+    const absRes = Array.from(y, (v, i) => Math.abs(v - fit[i]));
+    const sorted = [...absRes].sort((a, b) => a - b);
+    const med = n % 2 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+    for (let i = 0; i < n; i++) {
+      const u = Math.min(med === 0 ? +(absRes[i] > 0) : absRes[i] / (6 * med), 1);
+      robust[i] = (1 - u * u) ** 2;
+    }
+  }
+  return fit;
+}
+
+// Size in data points of a parameter given as a proportion (0, 1] or absolute
+const asPoints = (p, n) => (p > 0 && p <= 1 ? p * n : p);
+
+// Rolling statistic over a right-aligned window (pandas .rolling(window))
+function rolling(x, win, stat) {
+  const out = new Array(x.length).fill(NaN);
+  if (win < 1) return out;
+  for (let i = win - 1; i < x.length; i++) out[i] = stat(x.subarray(i - win + 1, i + 1));
+  return out;
+}
+
+// Sample variance (ddof = 1), as pandas .var()
+function variance(x) {
+  const n = x.length;
+  if (n < 2) return NaN;
+  let m = 0; for (let i = 0; i < n; i++) m += x[i]; m /= n;
+  let ss = 0; for (let i = 0; i < n; i++) ss += (x[i] - m) ** 2;
+  return ss / (n - 1);
+}
+
+// Lag-1 autocorrelation, as pandas Series.autocorr(lag=1): Pearson
+// correlation between x[0..n-2] and x[1..n-1]
+function lag1Autocorr(x) {
+  const n = x.length - 1;
+  if (n < 2) return NaN;
+  let ma = 0, mb = 0;
+  for (let i = 0; i < n; i++) { ma += x[i]; mb += x[i + 1]; }
+  ma /= n; mb /= n;
+  let sab = 0, saa = 0, sbb = 0;
+  for (let i = 0; i < n; i++) {
+    const a = x[i] - ma, b = x[i + 1] - mb;
+    sab += a * b; saa += a * a; sbb += b * b;
+  }
+  return saa > 0 && sbb > 0 ? sab / Math.sqrt(saa * sbb) : NaN;
+}
+
+// Kendall tau-b between time and a series (NaN pairs dropped), as
+// pandas corrwith(method="kendall") / scipy.stats.kendalltau
+function kendallTau(t, y) {
+  const xs = [], ys = [];
+  for (let i = 0; i < t.length; i++) if (Number.isFinite(y[i])) { xs.push(t[i]); ys.push(y[i]); }
+  const n = xs.length;
+  if (n < 2) return NaN;
+  let conc = 0, disc = 0, tiesX = 0, tiesY = 0;
+  for (let i = 0; i < n; i++) {
+    for (let j = i + 1; j < n; j++) {
+      const dx = Math.sign(xs[i] - xs[j]), dy = Math.sign(ys[i] - ys[j]);
+      if (dx === 0 && dy === 0) continue;
+      if (dx === 0) tiesX++;
+      else if (dy === 0) tiesY++;
+      else if (dx === dy) conc++;
+      else disc++;
+    }
+  }
+  const denom = Math.sqrt((conc + disc + tiesX) * (conc + disc + tiesY));
+  return denom > 0 ? (conc - disc) / denom : NaN;
+}
+
+function computeEwsFrom(t, V, tEws, span, rw) {
+  let n = 0;
+  while (n < t.length && t[n] <= tEws) n++;
+  const tPre = Array.from(t.subarray(0, n));
+  const x = V.subarray(0, n);
+  const smooth = lowess(t.subarray(0, n), x, span > 0 && span <= 1 ? span : span / n);
+  const resid = x.map((v, i) => v - smooth[i]);
+  const win = Math.floor(asPoints(rw, n));
+  const vr = rolling(resid, win, variance);
+  const ac = rolling(resid, win, lag1Autocorr);
+  return {
+    t: tPre, smooth: Array.from(smooth), var: vr, ac1: ac,
+    ktau_var: kendallTau(tPre, vr), ktau_ac1: kendallTau(tPre, ac),
+  };
+}
+// EWS-END
+
+// ---------------------------------------------------------------------------
+// Plotting
+// ---------------------------------------------------------------------------
+const C = { stable: '#1f5fbf', unstable: '#d0452f', traj: '#555', smooth: '#e69500', ews: '#1f5fbf' };
+const baseLayout = (title, xTitle, yTitle) => ({
+  title: { text: title, font: { size: 15 } },
+  margin: { l: 60, r: 16, t: 40, b: 48 },
+  xaxis: { title: { text: xTitle }, zeroline: false },
+  yaxis: { title: { text: yTitle }, zeroline: false },
+  showlegend: true,
+  legend: { orientation: 'h', x: 0, y: -0.28, yanchor: 'top', font: { size: 11 } },
+  paper_bgcolor: '#fff', plot_bgcolor: '#fff',
+});
+const plotConfig = { responsive: true, displaylogo: false };
+const vline = (x, color, dash = 'dash') => ({
+  type: 'line', xref: 'x', yref: 'paper', x0: x, x1: x, y0: 0, y1: 1,
+  line: { color, width: 1.5, dash },
+});
+// Marks the bifurcation (or a cutoff chosen by hand); omitted if none is crossed
+const cutoffLine = x =>
+  foldTime !== null || !document.getElementById('trackFold').checked ? [vline(x, C.smooth)] : [];
+const nanToNull = arr => arr.map(x => (x === null || Number.isNaN(x) ? null : x));
+
+let lastEws = null;
+let sim = null, bif = null, foldTime = null;
+
+function drawBifurcation() {
+  const hMax = Math.max(P.hStart, P.hEnd, ...bif.folds.map(p => p.h), 1) * 1.25;
+  const hEwsVal = P.hStart + (P.hEnd - P.hStart) * P.tEws / P.tMax;
+  const traces = [
+    { x: Array.from(sim.H), y: Array.from(sim.V), mode: 'lines', name: 'simulation',
+      line: { color: 'rgba(80,80,80,0.35)', width: 1 } },
+    { x: bif.stable.h, y: bif.stable.V, mode: 'lines', name: 'stable', line: { color: C.stable, width: 2.5 } },
+    { x: bif.unstable.h, y: bif.unstable.V, mode: 'lines', name: 'unstable',
+      line: { color: C.unstable, width: 2.5, dash: 'dash' } },
+    { x: [0, hMax], y: [0, 0], mode: 'lines', showlegend: false, hoverinfo: 'skip',
+      line: { color: C.unstable, width: 2.5, dash: 'dash' } },
+    { x: bif.folds.map(p => p.h), y: bif.folds.map(p => p.V), mode: 'markers', name: 'fold',
+      marker: { color: '#000', size: 7 } },
+  ];
+  const layout = baseLayout('Bifurcation diagram', 'harvest rate, h', 'population, V');
+  layout.xaxis.range = [0, hMax];
+  layout.yaxis.range = [-0.02 * P.K, P.K * 1.05];
+  layout.shapes = [
+    { type: 'rect', xref: 'x', yref: 'paper', x0: Math.min(P.hStart, P.hEnd), x1: Math.max(P.hStart, P.hEnd),
+      y0: 0, y1: 1, fillcolor: 'rgba(230,149,0,0.08)', line: { width: 0 } },
+    ...cutoffLine(hEwsVal),
+  ];
+  Plotly.react('pBif', traces, layout, plotConfig);
+}
+
+function drawTimeSeries(ews) {
+  const shapes = cutoffLine(P.tEws);
+
+  const traj = [{ x: Array.from(sim.t), y: Array.from(sim.V), mode: 'lines', name: 'V(t)',
+                  line: { color: C.traj, width: 1 } }];
+  traj.push({ x: ews.t, y: ews.smooth, mode: 'lines', name: 'smoothed',
+              line: { color: C.smooth, width: 2 } });
+  const lt = baseLayout('Simulated time series', 'time', 'population, V');
+  lt.xaxis.range = [0, P.tMax];
+  lt.shapes = shapes;
+  Plotly.react('pTraj', traj, lt, plotConfig);
+
+  const fmt = k => (Number.isFinite(k) ? ` (Kendall τ = ${k.toFixed(2)})` : '');
+  const panels = [
+    ['pVar', 'Variance', 'var', fmt(ews.ktau_var)],
+    ['pAc', 'Lag-1 autocorrelation', 'ac1', fmt(ews.ktau_ac1)],
+  ];
+  for (const [div, title, key, suffix] of panels) {
+    const tr = [{ x: ews.t, y: nanToNull(ews[key]), mode: 'lines', name: title,
+                  line: { color: C.ews, width: 2 }, showlegend: false }];
+    const l = baseLayout(title + suffix, 'time', title.toLowerCase());
+    l.xaxis.range = [0, P.tMax];
+    l.shapes = shapes;
+    l.showlegend = false;
+    Plotly.react(div, tr, l, plotConfig);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Update loop
+// ---------------------------------------------------------------------------
+
+function update() {
+  bif = bifurcation();
+  sim = simulate();
+
+  // The simulation starts on the upper branch, which ends at the fold with the
+  // largest V. Time at which the ramped h crosses that fold (if it does).
+  foldTime = null;
+  if (bif.folds.length) {
+    const upper = bif.folds.reduce((a, b) => (b.V > a.V ? b : a));
+    const s = (upper.h - P.hStart) / (P.hEnd - P.hStart);
+    if (P.hEnd > P.hStart && s > 0 && s < 1) foldTime = s * P.tMax;
+  }
+  // By default compute EWS up to the bifurcation (or to tMax if none is crossed)
+  if (document.getElementById('trackFold').checked) setTEws(foldTime ?? P.tMax);
+  updateHints();
+  const folds = bif.folds.map(p => `h = ${p.h.toFixed(2)} (V = ${p.V.toFixed(2)})`).join('<br>');
+  document.getElementById('info').innerHTML =
+    (folds ? `<b>Fold bifurcations</b><br>${folds}` : 'No fold bifurcations (monostable)') +
+    (foldTime !== null ? `<br>Ramp crosses a fold at t &asymp; ${foldTime.toFixed(0)}` : '');
+
+  drawBifurcation();
+  lastEws = computeEwsFrom(sim.t, sim.V, P.tEws, P.span, P.rw);
+  drawTimeSeries(lastEws);
+  if (window.onDemoUpdate) window.onDemoUpdate();
+}
+
+document.getElementById('tEws').max = P.tMax;
+document.getElementById('tEwsVal').max = P.tMax;
+setupDemo({
+  primary: ['hEnd', 'sigma'],
+  play: true,
+  signals: () => foldTime !== null,
+  update,
+  presets: [
+    { label: 'Critical transition', set: {},
+      note: 'The harvest rate increases linearly in time. The population tracks the upper stable equilibrium until it is lost at a fold bifurcation, after which the population collapses.' },
+    { label: 'Sub-threshold harvest', set: { hEnd: 20 },
+      note: 'The harvest rate stops short of the fold bifurcation, and the population remains near the upper equilibrium.' },
+    { label: 'Hysteresis', set: { hStart: 24, hEnd: 14 },
+      note: 'The harvest rate now decreases from a high value, starting from a collapsed population. Recovery occurs at a lower harvest rate than collapse, at the second fold bifurcation.' },
+    { label: 'High noise', set: { sigma: 1.2 }, seed: 18,
+      note: 'Strong noise can cause a transition before the bifurcation is reached (<i>noise-induced tipping</i>). The system may also move back and forth between the two states, which is known as <i>flickering</i>. The outcome varies between realizations.' },
+  ],
+  reading: '<b>Interpretation.</b> In the bifurcation diagram, solid blue curves are stable equilibria and dashed red curves are unstable equilibria. The dashed orange line marks the bifurcation, if one is crossed. Early warning signals are computed from data before this point, and are shown only when the simulation crosses the bifurcation from the upper equilibrium.',
+  status: () => {
+    if (!bif.folds.length) return 'There is <b>no fold bifurcation</b> for these parameters, and the population varies smoothly with the harvest rate.';
+    const mid = bif.folds.reduce((s, p) => s + p.V, 0) / bif.folds.length;
+    const n = sim.V.length, isLow = i => sim.V[i] < mid, isHigh = i => sim.V[i] >= mid;
+    const tip = Math.max(...bif.folds.map(p => p.h)).toFixed(1), h = i => sim.H[i].toFixed(1);
+    if (isLow(0)) {
+      const up = firstRun(n, isHigh, 20);
+      return up < 0 ? 'The population <b>did not recover</b> during the simulation.'
+        : `The population <b>recovered</b> at h &asymp; ${h(up)}, below the value for collapse (h = ${tip}).`;
+    }
+    const down = firstRun(n, isLow, 20);
+    const back = down < 0 ? -1 : firstRun(n, isHigh, 20, down);
+    const text = down < 0 ? 'The population <b>remained near the upper equilibrium</b>.'
+      : `The population <b>collapsed</b> at h &asymp; ${h(down)}. The fold bifurcation is at h = ${tip}.` +
+        (back < 0 ? '' : ' It subsequently returned to the upper state, an example of <b>flickering</b>.');
+    return text + (foldTime !== null ? '<br>' + trends(lastEws, down >= 0 && sim.t[down] < foldTime) : '');
+  },
+});
+</script>
+</body>
+</html>
