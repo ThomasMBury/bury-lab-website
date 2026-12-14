@@ -166,6 +166,9 @@
   - type: article
     text: Physics Today
     link: https://physicstoday.scitation.org/doi/10.1063/PT.3.5193
+  - type: article
+    text: PNAS Journal Club
+    link: https://www.pnas.org/post/journal-club/mathematical-patterns-reveal-tell-tale-beat-broken-heart
 - id: doi:10.1073/pnas.2207720119
   title: 'Deep learning for tipping points: Preprocessing matters'
   authors:
@@ -259,8 +262,16 @@
   date: '2019-06-06'
   link: https://doi.org/gjhc8s
   orcid: 0000-0003-1595-9444
-  plugin: orcid.py
-  file: orcid.yaml
+  plugin: sources.py
+  file: sources.yaml
+  image: images/bury_ploscb_19.png
+  buttons:
+  - type: article
+    text: The Globe and Mail
+    link: https://www.theglobeandmail.com/canada/article-changes-in-individual-human-behaviour-can-help-mitigate-climate-change/
+  - type: article
+    text: CityNews
+    link: https://toronto.citynews.ca/2019/06/09/study-tries-to-bring-human-behaviour-into-climate-change-projections/
 - id: doi:10.1073/pnas.1704093114
   title: Critical dynamics in population vaccinating behavior
   authors:
@@ -276,8 +287,16 @@
   date: '2017-12-11'
   link: https://doi.org/gcrz57
   orcid: 0000-0003-1595-9444
-  plugin: orcid.py
-  file: orcid.yaml
+  plugin: sources.py
+  file: sources.yaml
+  image: images/pananos_pnas_17.png
+  buttons:
+  - type: article
+    text: CBC News
+    link: https://www.cbc.ca/news/canada/kitchener-waterloo/measles-vaccine-disease-outbreak-social-media-trend-1.4443217
+  - type: article
+    text: ScienceDaily
+    link: https://www.sciencedaily.com/releases/2017/12/171211152819.htm
 - id: doi:10.1161/circresaha.125.328073
   title: T-World Virtual Human Cardiomyocyte. I. Development, Validation, and Cell
     Arrhythmogenesis

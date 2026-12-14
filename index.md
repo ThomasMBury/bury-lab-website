@@ -37,13 +37,18 @@ Human behavior shapes the climate and the spread of disease, and responds to the
 {% endcapture %}
 {% include feature.html image="images/theme-climate.png" link="research/#human-environment-systems" title="Human-environment systems" text=text %}
 
+ECG image: record 52, [Sudden Cardiac Death Holter Database](https://physionet.org/content/sddb/), PhysioNet.
+{:.center}
+
 {% include section.html %}
 
-## Selected papers
+## Featured publications
 
 {% include citation.html lookup="doi:10.1073/pnas.2106140118" style="rich" %}
 {% include citation.html lookup="doi:10.1038/s41467-023-42020-z" style="rich" %}
 {% include citation.html lookup="doi:10.1103/PhysRevLett.130.028401" style="rich" %}
+{% include citation.html lookup="doi:10.1371/journal.pcbi.1007000" style="rich" %}
+{% include citation.html lookup="doi:10.1073/pnas.1704093114" style="rich" %}
 
 {% include button.html link="publications" text="All publications" icon="fa-solid fa-arrow-right" flip=true style="bare" %}
 {:.center}
