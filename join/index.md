@@ -15,21 +15,20 @@ The lab is small by design, so students work closely with their advisor and with
 
 ## PhD students
 
-We welcome students who enjoy mathematics and want to see it used. Helpful backgrounds include:
+**We are recruiting PhD students.** We welcome students who enjoy mathematics and want to see it used. Helpful backgrounds include:
 
 - dynamical systems, differential equations or probability
 - programming, for example in Python
 - an interest in biology, medicine, ecology or the climate
 
-You don't need experience in all of these. PhD students are admitted through UC Riverside, so please see the Department of Mathematics page for requirements and deadlines.
+You don't need experience in all of these.
+
+### How to apply
+
+1. **Get in touch.** Email [tbury@ucr.edu](mailto:tbury@ucr.edu) with a short note on what interests you about our work, your CV and your transcript (unofficial is fine).
+2. **Apply to UC Riverside.** PhD students are admitted through the university's general application process. See the Department of Mathematics page for requirements and deadlines.
 
 {% include button.html link="https://mathdept.ucr.edu/prospective-graduate-students" text="Graduate admissions" icon="fa-solid fa-up-right-from-square" flip=true %}
-
-**Getting in touch.** Email [tbury@ucr.edu](mailto:tbury@ucr.edu) with:
-
-- a short note on what interests you about our work, mentioning a paper or project if you can
-- your CV
-- your transcript (unofficial is fine)
 
 ## UC Riverside undergraduates
 

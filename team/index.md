@@ -15,7 +15,7 @@ nav:
 
 ## Work with us
 
-We are building the group at UC Riverside and welcome enquiries from prospective PhD students.
+We are recruiting PhD students to join the group at UC Riverside.
 
 {% include button.html link="join" text="Join the lab" icon="fa-solid fa-arrow-right" flip=true %}
 {:.center}
