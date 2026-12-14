@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Preview site",
+      "detail": "Serve the site at http://localhost:4000 and refresh the browser on save",
+      "type": "shell",
+      "command": "bundle exec jekyll serve --livereload --open-url",
+      "options": {
+        "env": {
+          "PATH": "/opt/homebrew/opt/ruby@3.4/bin:${env:PATH}",
+          "LANG": "en_US.UTF-8"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    }
+  ]
+}
