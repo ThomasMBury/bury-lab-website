@@ -1,0 +1,1 @@
+{"version":3,"sourceRoot":"","sources":["video.scss"],"names":[],"mappings":"AAAA;EACE;EACA;EACA;EACA;EACA;EACA;EACA","sourcesContent":[".video {\n  display: block;\n  width: 100%;\n  max-width: 720px;\n  aspect-ratio: 16 / 9;\n  margin: 20px auto;\n  border: none;\n  border-radius: var(--rounded);\n}\n"],"file":"video.css"}
