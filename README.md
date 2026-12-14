@@ -1,3 +1,5 @@
+Visit **[thomasmbury.github.io/bury-lab-website](https://thomasmbury.github.io/bury-lab-website)** 🚀
+
 # Bury Lab website
 
 Built with [Lab Website Template](https://greene-lab.gitbook.io/lab-website-template-docs).
