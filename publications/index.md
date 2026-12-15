@@ -12,6 +12,14 @@ redirect_from:
   - /publications/bury_pnas_21/
   - /publications/diagne_prl_23/
   - /publications/pananos_pnas_17/
+  - /publication/bury_chaos_20/
+  - /publication/bury_interface_20/
+  - /publication/bury_natcomms_23/
+  - /publication/bury_plos_19/
+  - /publication/bury_pnas_21/
+  - /publication/diagne_prl_23/
+  - /publication/pananos_pnas_17/
+  - /publication/
 ---
 
 # {% include icon.html icon="fa-solid fa-scroll" %}Publications
