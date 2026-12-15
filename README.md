@@ -1,4 +1,4 @@
-Visit **[thomasmbury.github.io/bury-lab-website](https://thomasmbury.github.io/bury-lab-website)** 🚀
+Visit **[www.thomasbury.net](http://www.thomasbury.net)** 🚀
 
 # Bury Lab website
 
