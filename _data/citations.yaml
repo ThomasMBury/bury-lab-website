@@ -239,8 +239,8 @@
   date: '2020-11-01'
   link: https://doi.org/hcw87g
   orcid: 0000-0003-1595-9444
-  plugin: orcid.py
-  file: orcid.yaml
+  plugin: sources.py
+  file: sources.yaml
   buttons:
   - type: slides
     text: Slides
@@ -256,8 +256,8 @@
   date: '2020-09-01'
   link: https://doi.org/gjr2mx
   orcid: 0000-0003-1595-9444
-  plugin: orcid.py
-  file: orcid.yaml
+  plugin: sources.py
+  file: sources.yaml
   buttons:
   - type: source
     text: Code
