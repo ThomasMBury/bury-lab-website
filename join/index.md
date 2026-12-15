@@ -8,7 +8,7 @@ nav:
 
 # {% include icon.html icon="fa-solid fa-user-plus" %}Join the lab
 
-We are a new group at UC Riverside working on tipping points, cardiac dynamics and machine learning.
+We are a new group at UC Riverside working on early warning signals for tipping points, cardiac dynamics and arrhythmia, and mathematical biology.
 The lab is small by design, so students work closely with their advisor. Many projects use experimental or clinical data, so students also learn how mathematics is applied in the life and natural sciences.
 
 {% include section.html %}
@@ -32,4 +32,4 @@ You don't need experience in all of these.
 
 ## UC Riverside undergraduates
 
-If you are a UCR student interested in research, send an email with the courses you have taken, any programming experience, and what you would like to explore.
+If you are a UCR student interested in research, email [tbury@ucr.edu](mailto:tbury@ucr.edu) with the courses you have taken, any programming experience, and what you would like to explore.

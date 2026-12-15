@@ -47,8 +47,8 @@ Climate record: [Hughen et al. (2000)](https://doi.org/10.1126/science.290.5498.
 {% include citation.html lookup="doi:10.1073/pnas.2106140118" style="rich" %}
 {% include citation.html lookup="doi:10.1038/s41467-023-42020-z" style="rich" %}
 {% include citation.html lookup="doi:10.1103/PhysRevLett.130.028401" style="rich" %}
-{% include citation.html lookup="doi:10.1371/journal.pcbi.1007000" style="rich" %}
-{% include citation.html lookup="doi:10.1073/pnas.1704093114" style="rich" %}
+{% include citation.html lookup="doi:10.1161/circresaha.125.328073" style="rich" %}
+{% include citation.html lookup="doi:10.1371/journal.pcbi.1013935" style="rich" %}
 
 {% include button.html link="publications" text="All publications" icon="fa-solid fa-arrow-right" flip=true style="bare" %}
 {:.center}
@@ -58,8 +58,10 @@ Climate record: [Hughen et al. (2000)](https://doi.org/10.1126/science.290.5498.
 ## Highlights
 
 - **September 2026:** New preprint, [Reinforcement learning discovers new mechanisms of reentry in excitable media](https://doi.org/10.64898/2026.09.08.750287).
+- **July 2026:** Thomas Bury presented our work on reinforcement learning and reentry in excitable media at the SIAM Conference on the Life Sciences in Cleveland.
 - **May 2026:** T-World, a virtual human heart cell, is [published in _Circulation Research_](https://doi.org/10.1161/circresaha.125.328073).
 - **April 2026:** Thomas Bury was an invited scientist at the Kavli Institute for Theoretical Physics program on the multi-scale physics of the heart.
+- **April 2026:** New preprint, [An Earth system deep learning classifier for tipping point detection](https://doi.org/10.5194/egusphere-2026-2223), in _EGUsphere_.
 - **February 2026:** Our paper on phase resetting in stem cell derived cardiomyocytes is [published in _PLOS Computational Biology_](https://doi.org/10.1371/journal.pcbi.1013935).
 
 {% include section.html dark=true background="images/background.jpg" %}

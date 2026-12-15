@@ -13,7 +13,9 @@ redirect_from:
 # {% include icon.html icon="fa-solid fa-wave-square" %}Research
 
 Many natural systems can change abruptly when conditions pass a threshold. Mathematicians call these changes bifurcations; they are widely known as tipping points.
-We develop theory, algorithms and open-source software to understand and anticipate them, and we work with experimentalists and clinicians to apply these tools where they matter.
+We develop theory, algorithms and open-source software to understand and anticipate them, from the collapse of ecosystems to the onset of cardiac arrhythmias.
+We also build mechanistic models of biological systems, in which the equations represent specific physiological processes, and test them against data.
+Throughout, we work with experimentalists and clinicians to apply these tools where they matter.
 
 {% include section.html %}
 

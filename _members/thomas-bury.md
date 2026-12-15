@@ -20,8 +20,8 @@ redirect_from:
   - /authors/admin/
 ---
 
-Thomas Bury is an assistant professor in the [Department of Mathematics](https://mathdept.ucr.edu/) at the University of California, Riverside.
-Research interests lie at the intersection of nonlinear dynamics, data science and machine learning, with applications to cardiology, ecology and the climate.
+Thomas Bury (like "jury") is an assistant professor in the [Department of Mathematics](https://mathdept.ucr.edu/) at the University of California, Riverside.
+His research combines nonlinear dynamics, mathematical modeling and machine learning to understand sudden transitions in complex systems, with applications to cardiology, biology, ecology and the climate.
 
 Before joining UC Riverside in 2026, Thomas was a postdoctoral researcher in the Department of Physiology at McGill University, following a PhD in Applied Mathematics from the University of Waterloo and a BA and MMath at the University of Cambridge.
 
