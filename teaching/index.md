@@ -1,11 +1,68 @@
 ---
 title: Teaching
 description: Teaching materials from Thomas Bury.
+nav:
+  order: 3.7
+  tooltip: Course materials
 ---
 
 # {% include icon.html icon="fa-solid fa-chalkboard" %}Teaching
 
 Course and workshop materials from Thomas Bury, free to download.
+
+## Math 7B, Calculus for Life Sciences II, UC Riverside (Fall 2026)
+
+Handwritten lecture notes. Students in any section are welcome to use them.
+
+- [Lecture 1: Antiderivatives and initial value problems]({{ 'uploads/math7b/lecture_01.pdf' | relative_url }})
+- [Lecture 2: Riemann sums and the definite integral]({{ 'uploads/math7b/lecture_02.pdf' | relative_url }})
+- [Lecture 3: Properties of the definite integral and the fundamental theorem of calculus]({{ 'uploads/math7b/lecture_03.pdf' | relative_url }})
+- [Lecture 4: Leibniz's rule, the fundamental theorem of calculus and indefinite integrals]({{ 'uploads/math7b/lecture_04.pdf' | relative_url }})
+- [Lecture 5: Cumulative change, average values and areas between curves]({{ 'uploads/math7b/lecture_05.pdf' | relative_url }})
+- [Lecture 6: Volumes of solids]({{ 'uploads/math7b/lecture_06.pdf' | relative_url }})
+- [Lecture 7: Integration by substitution]({{ 'uploads/math7b/lecture_07.pdf' | relative_url }})
+- [Lecture 8: Integration by parts]({{ 'uploads/math7b/lecture_08.pdf' | relative_url }})
+- [Lecture 9: Integration by partial fractions]({{ 'uploads/math7b/lecture_09.pdf' | relative_url }})
+- [Lecture 10: Partial fractions (continued) and improper integrals]({{ 'uploads/math7b/lecture_10.pdf' | relative_url }})
+- [Lecture 11: Improper integrals (continued)]({{ 'uploads/math7b/lecture_11.pdf' | relative_url }})
+- [Lecture 12: Trigonometric integrals]({{ 'uploads/math7b/lecture_12.pdf' | relative_url }})
+- [Lecture 13: Trigonometric substitution]({{ 'uploads/math7b/lecture_13.pdf' | relative_url }})
+- [Lecture 14: Trigonometric substitution (worksheet)]({{ 'uploads/math7b/lecture_14.pdf' | relative_url }})
+- [Lecture 15: Differential equations (worksheet)]({{ 'uploads/math7b/lecture_15.pdf' | relative_url }})
+- [Lecture 16: Equilibria and stability (worksheet)]({{ 'uploads/math7b/lecture_16.pdf' | relative_url }})
+- [Lecture 17: Stability and long-term behavior (worksheet)]({{ 'uploads/math7b/lecture_17.pdf' | relative_url }})
+
+## Math 46, Introduction to Ordinary Differential Equations, UC Riverside (Winter 2026)
+
+Handwritten lecture notes, following *[Elementary Differential Equations](https://digitalcommons.trinity.edu/mono/9/)* by William F. Trench (free online). Students in any section are welcome to use them.
+
+- [Lecture 1: Introduction: why study differential equations?]({{ 'uploads/math46/lecture_01.pdf' | relative_url }})
+- [Lecture 2: Terminology and initial value problems]({{ 'uploads/math46/lecture_02.pdf' | relative_url }})
+- [Lecture 3: Direction fields, equilibria and stability]({{ 'uploads/math46/lecture_03.pdf' | relative_url }})
+- [Lecture 4: Linear first-order equations and integrating factors]({{ 'uploads/math46/lecture_04.pdf' | relative_url }})
+- [Lecture 5: Integrating factors (continued) and separable equations]({{ 'uploads/math46/lecture_05.pdf' | relative_url }})
+- [Lecture 6: Implicit solutions and domain of validity]({{ 'uploads/math46/lecture_06.pdf' | relative_url }})
+- [Lecture 7: Transformations into separable equations, Bernoulli and homogeneous equations]({{ 'uploads/math46/lecture_07.pdf' | relative_url }})
+- [Lecture 8: Exact equations]({{ 'uploads/math46/lecture_08.pdf' | relative_url }})
+- [Lecture 9: Exact equations (continued) and integrating factors]({{ 'uploads/math46/lecture_09.pdf' | relative_url }})
+- [Lecture 10: Euler's method]({{ 'uploads/math46/lecture_10.pdf' | relative_url }})
+- [Lecture 11: Applications of first-order equations: growth, decay and cooling]({{ 'uploads/math46/lecture_11.pdf' | relative_url }})
+- [Lecture 12: Midterm review]({{ 'uploads/math46/lecture_12.pdf' | relative_url }})
+- [Lecture 13: Mixing problems]({{ 'uploads/math46/lecture_13.pdf' | relative_url }})
+- [Lecture 14: Second-order equations: constant coefficient, linear, homogeneous]({{ 'uploads/math46/lecture_14.pdf' | relative_url }})
+- [Lecture 15: Constant coefficient homogeneous equations (continued)]({{ 'uploads/math46/lecture_15.pdf' | relative_url }})
+- [Lecture 16: Nonhomogeneous equations: method of undetermined coefficients]({{ 'uploads/math46/lecture_16.pdf' | relative_url }})
+- [Lecture 17: Method of undetermined coefficients (continued)]({{ 'uploads/math46/lecture_17.pdf' | relative_url }})
+- [Lecture 18: Undetermined coefficients when the forcing overlaps the complementary solution]({{ 'uploads/math46/lecture_18.pdf' | relative_url }})
+- [Lecture 19: Reduction of order]({{ 'uploads/math46/lecture_19.pdf' | relative_url }})
+- [Lecture 20: Linear independence, fundamental sets and the Wronskian]({{ 'uploads/math46/lecture_20.pdf' | relative_url }})
+- [Lecture 21: Variation of parameters]({{ 'uploads/math46/lecture_21.pdf' | relative_url }})
+- [Lecture 22: Higher-order linear equations]({{ 'uploads/math46/lecture_22.pdf' | relative_url }})
+- [Lecture 23: Higher-order equations (continued)]({{ 'uploads/math46/lecture_23.pdf' | relative_url }})
+- [Lecture 24: Applications: spring-mass systems]({{ 'uploads/math46/lecture_24.pdf' | relative_url }})
+- [Lecture 25: Applications: pendulum and damped spring-mass systems]({{ 'uploads/math46/lecture_25.pdf' | relative_url }})
+- [Lecture 26: Forced oscillations and resonance]({{ 'uploads/math46/lecture_26.pdf' | relative_url }})
+- [Lecture 27: Final exam review]({{ 'uploads/math46/lecture_27.pdf' | relative_url }})
 
 ## Workshop: Interactive data visualisation in Python
 - [Github repository](https://github.com/ThomasMBury/workshop_datavis_python)

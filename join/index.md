@@ -9,7 +9,7 @@ nav:
 # {% include icon.html icon="fa-solid fa-user-plus" %}Join the lab
 
 We are a new group at UC Riverside working on tipping points, cardiac dynamics and machine learning.
-The lab is small by design, so students work closely with their advisor and with our collaborators in medicine and the natural sciences.
+The lab is small by design, so students work closely with their advisor. Many projects use experimental or clinical data, so students also learn how mathematics is applied in the life and natural sciences.
 
 {% include section.html %}
 
