@@ -25,6 +25,8 @@ Research interests lie at the intersection of nonlinear dynamics, data science a
 
 Before joining UC Riverside in 2026, Thomas was a postdoctoral researcher in the Department of Physiology at McGill University, following a PhD in Applied Mathematics from the University of Waterloo and a BA and MMath at the University of Cambridge.
 
+Outside research, he enjoys swimming, tennis, playing the piano, and taking his toddler to the beach. Also, if you're keen for an amateur game of chess, he welcomes an invitation on Lichess at [tbury](https://lichess.org/@/tbury).
+
 {% include button.html link="uploads/thomas_bury_cv.pdf" text="Curriculum vitae" icon="fa-solid fa-download" %}
 {% include button.html link="teaching" text="Teaching" icon="fa-solid fa-chalkboard" style="bare" %}
 {% include button.html link="talks" text="Talks" icon="fa-solid fa-microphone" style="bare" %}
