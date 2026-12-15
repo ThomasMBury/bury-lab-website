@@ -19,7 +19,7 @@ The lab is small by design, so students work closely with their advisor and with
 
 - dynamical systems, differential equations or probability
 - programming, for example in Python
-- an interest in biology, medicine, ecology or the climate
+- an interest in applications such as biology, medicine, neuroscience, ecology, the climate or engineering
 
 You don't need experience in all of these.
 

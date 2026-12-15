@@ -30,6 +30,8 @@ We develop theory, algorithms and open-source software to understand and anticip
 
 **Our approach.** We train deep learning models on large libraries of simulated dynamical systems, so that they learn these shared signatures, and we test them on data from experiments and natural systems. We aim to determine when a transition can be anticipated, what type it is likely to be, and where these methods fail. Our methods are available in the open-source package [ewstools](https://github.com/ThomasMBury/ewstools).
 
+**Current directions.** We are working to make these classifiers interpretable, so that we can see which features of the data they use, and to build shared benchmark datasets on which different methods can be compared. We are also extending the approach to spatial and network data, to transitions that are not caused by bifurcations, and to applications beyond ecology and the climate, including epileptic seizures and instabilities in fluid flows.
+
 {% include citation.html lookup="doi:10.5194/egusphere-2026-2223" %}
 {% include citation.html lookup="arxiv:2509.02201" %}
 {% include citation.html lookup="doi:10.1038/s42005-025-02172-4" %}
@@ -58,6 +60,8 @@ We develop theory, algorithms and open-source software to understand and anticip
 {% include cols.html col1=col1 col2=col2 %}
 
 **How spiral waves begin.** Spiral waves of electrical activity underlie ventricular tachycardia, a dangerous arrhythmia. We use reinforcement learning to search for the ways in which they can start. The videos above, from our collaborators in the [Bub Lab](https://gil-bub.lab.mcgill.ca/), show waves in thin sheets of mouse cardiac tissue.
+
+**Stopping arrhythmias.** We are also studying how arrhythmias end, both in models, where reinforcement learning can search for stimulation protocols that terminate them, and in long-term patient recordings, where we examine the dynamics around the spontaneous termination of ventricular tachycardia.
 
 {% include citation.html lookup="doi:10.64898/2026.09.08.750287" %}
 {% include citation.html lookup="doi:10.1093/jamia/ocaf069" %}
