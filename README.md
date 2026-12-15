@@ -1,4 +1,4 @@
-Visit **[www.thomasbury.net](http://www.thomasbury.net)** 🚀
+Visit **[www.thomasbury.net](https://www.thomasbury.net)** 🚀
 
 # Bury Lab website
 
