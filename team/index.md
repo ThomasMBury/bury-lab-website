@@ -24,8 +24,8 @@ We are recruiting PhD students to join the group at UC Riverside.
 
 ## Collaborators
 
-- **Cardiac dynamics:** Gil Bub, Leon Glass and Alvin Shrier (McGill University); Marc Deyell and Zachary Laksman (University of British Columbia); Bruce Lerman (Weill Cornell Medicine)
-- **Tipping points and human-environment systems:** Chris Bauch (University of Waterloo); Madhur Anand (University of Guelph)
+- **Cardiac dynamics:** Gil Bub, Leon Glass, Alvin Shrier and José Miguel Romero Sepúlveda (McGill University); Marc Deyell and Zachary Laksman (University of British Columbia); Bruce Lerman (Weill Cornell Medicine); Emilia Entcheva (George Washington University); Jakub Tomek (University of Oxford); Leonardo Sacconi (National Research Council of Italy)
+- **Tipping points and early warning signals:** Chris Bauch (University of Waterloo); Mehrshad Sadria (Altos Labs); Madhur Anand (University of Guelph); Marten Scheffer (Wageningen University); Tim Lenton (University of Exeter); Madleen Grohganz and Rick Hennekam (Royal Netherlands Institute for Sea Research)
 
 ## Previously mentored by Thomas Bury
 
