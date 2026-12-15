@@ -7,7 +7,7 @@ footer: images/background.jpg
 proofer: false
 
 # visitor statistics (see _includes/analytics.html); set to your GoatCounter code
-# goatcounter: thomasbury
+goatcounter: thomasbury
 
 # site social media and other links
 links:
