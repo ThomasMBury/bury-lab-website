@@ -1,7 +1,7 @@
 - title: ewstools
   subtitle: Python package
   group: featured
-  image: images/theme-tipping.png
+  image: images/ewstools.png
   link: https://github.com/ThomasMBury/ewstools
   description: Compute early warning signals of bifurcations in time series data, including deep learning classifiers. Published in the _Journal of Open Source Software_.
   tags: [tipping points, python]
