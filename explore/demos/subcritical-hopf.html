@@ -478,6 +478,8 @@ function oscillationStatus(values, symbol, sudden, foldR, startsQuiet) {
     early = i >= 0 && bifTime !== null && sim.t[i] < bifTime;
     text = i < 0 ? 'The system <b>remained near the resting state</b>.'
       : `<b>Large-amplitude oscillations began</b> ${at(i)}. The Hopf bifurcation is at ${symbol} = 0.`;
+  } else if (startsQuiet && bifTime === null) {
+    text = `The Hopf bifurcation at ${symbol} = 0 was <b>not crossed</b>, and the resting state remained stable.`;
   } else if (startsQuiet) {
     text = `The oscillation amplitude <b>increases continuously</b> beyond the Hopf bifurcation at ${symbol} = 0.`;
   } else {
