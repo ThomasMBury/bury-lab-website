@@ -351,6 +351,7 @@
   publisher: PLOS Computational Biology
   date: '2026-02-04'
   link: https://doi.org/hcw87j
+  image: images/diagne_ploscb_26.png
   plugin: sources.py
   file: sources.yaml
 - id: arxiv:2509.02201
