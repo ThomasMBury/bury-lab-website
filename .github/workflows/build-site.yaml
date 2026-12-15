@@ -21,6 +21,10 @@ jobs:
     steps:
       - name: Checkout main branch contents
         uses: actions/checkout@v7
+        with:
+          # latest main, not the commit that triggered the run, so that
+          # citations just committed by update-citations are included
+          ref: main
 
       - name: Install Ruby packages
         uses: ruby/setup-ruby@v1

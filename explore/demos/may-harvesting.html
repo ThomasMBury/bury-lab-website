@@ -67,7 +67,11 @@ document.querySelectorAll('.control[data-id]').forEach(div => {
   const slider = document.getElementById(id);
   const box = document.getElementById(id + 'Val');
   slider.addEventListener('input', () => { box.value = slider.value; setParam(id, slider.value); });
-  box.addEventListener('change', () => { slider.value = box.value; setParam(id, box.value); });
+  // The slider clamps typed values to the allowed range
+  box.addEventListener('change', () => {
+    if (box.value !== '') slider.value = box.value;
+    box.value = slider.value; setParam(id, slider.value);
+  });
 });
 
 function setParam(id, value) {
