@@ -22,7 +22,7 @@ Throughout, we work with experimentalists and clinicians to apply these tools wh
 ## Early warning signals for tipping points
 {:#early-warning-signals}
 
-{% include figure.html image="images/heart_transition.png" width="800px" caption="One experiment in which a cluster of chick heart cells passes through a bifurcation after treatment with a drug. The regular beat gives way to alternating long and short intervals (top). Beforehand, the variance of the fluctuations rises (middle), and our deep learning classifier predicts the correct type of bifurcation, period doubling (bottom). Redrawn from [Bury et al. (2023)](https://doi.org/10.1038/s41467-023-42020-z), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)." %}
+{% include figure.html image="images/heart_transition.png" width="800px" alt="Three plots against beat number. The time between beats is steady at first, then alternates with growing amplitude. The variance and the predicted probability of period doubling both rise sharply before the bifurcation." caption="One experiment in which a cluster of chick heart cells passes through a bifurcation after treatment with a drug. The regular beat gives way to alternating long and short intervals (top). Beforehand, the variance of the fluctuations rises (middle), and our deep learning classifier predicts the correct type of bifurcation, period doubling (bottom). Redrawn from [Bury et al. (2023)](https://doi.org/10.1038/s41467-023-42020-z), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)." %}
 
 **The problem.** The onset of an epidemic, the collapse of an ecosystem and the start of an arrhythmia can all come with little obvious warning.
 
@@ -47,17 +47,17 @@ Throughout, we work with experimentalists and clinicians to apply these tools wh
 ## Cardiac dynamics and arrhythmia
 {:#cardiac-dynamics}
 
-{% include figure.html image="images/fig_ecg_physionet.png" caption="An ECG recording (PhysioNet) showing the onset of an arrhythmia." %}
+{% include figure.html image="images/fig_ecg_physionet.png" alt="ECG trace in which regular, evenly spaced heartbeats give way to rapid, irregular oscillations." caption="An ECG recording (PhysioNet) showing the onset of an arrhythmia." %}
 
 **The problem.** A heartbeat is a wave of electrical activity travelling through the heart. When that wave is disrupted, the result can be life-threatening. Wearable devices now record these rhythms for days or weeks at a time, but the mechanisms behind them are often unclear.
 
 **Our approach.** We combine nonlinear dynamics, machine learning and long-term patient recordings to work out which mechanism produces a given arrhythmia. This work is in collaboration with cardiologists at the University of British Columbia and Weill Cornell Medicine, and physiologists at McGill University.
 
 {% capture col1 %}
-{% include figure.html image="uploads/images/monolayer_regular.gif" caption="Regular waves" %}
+{% include figure.html image="uploads/images/monolayer_regular.gif" alt="Video of regular waves of electrical activity crossing a sheet of cardiac tissue." caption="Regular waves" %}
 {% endcapture %}
 {% capture col2 %}
-{% include figure.html image="uploads/images/monolayer_spiral.gif" caption="A self-sustaining spiral wave" %}
+{% include figure.html image="uploads/images/monolayer_spiral.gif" alt="Video of a spiral wave of electrical activity rotating in a sheet of cardiac tissue." caption="A self-sustaining spiral wave" %}
 {% endcapture %}
 {% include cols.html col1=col1 col2=col2 %}
 
@@ -75,7 +75,7 @@ Throughout, we work with experimentalists and clinicians to apply these tools wh
 ## Mathematical biology
 {:#mathematical-biology}
 
-{% include figure.html image="images/phase_resetting.png" width="1000px" caption="Left: light-sensitive cells (green) are used to stimulate a cluster of heart cells derived from human stem cells. Middle: the effect of a stimulus on the cycle length depends on when it is applied (black, experiment; red, fitted curve). Right: a model based on this curve predicts the rhythm that results from periodic stimulation; colors show its period, with 0 for aperiodic or longer-period rhythms. Adapted from [Diagne et al. (2026)](https://doi.org/10.1371/journal.pcbi.1013935), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)." %}
+{% include figure.html image="images/phase_resetting.png" width="1000px" alt="Three panels: microscope images of two connected cell clusters, a graph of cycle length against the phase of the stimulus, and a colored map of the period of the predicted rhythm." caption="Left: light-sensitive cells (green) are used to stimulate a cluster of heart cells derived from human stem cells. Middle: the effect of a stimulus on the cycle length depends on when it is applied (black, experiment; red, fitted curve). Right: a model based on this curve predicts the rhythm that results from periodic stimulation; colors show its period, with 0 for aperiodic or longer-period rhythms. Adapted from [Diagne et al. (2026)](https://doi.org/10.1371/journal.pcbi.1013935), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)." %}
 
 **The problem.** Living systems involve many interacting processes, and experiments can usually observe only some of them at once. It is therefore difficult to determine which mechanism produces a given behavior.
 

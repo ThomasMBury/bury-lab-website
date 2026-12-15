@@ -1,10 +1,13 @@
+{% comment %} alt: describes the image to screen readers; falls back to the caption {% endcomment %}
+{% assign alt = include.alt | default: include.caption | default: "figure image" | regex_strip %}
+
 <figure class="figure">
   <a
     {% if include.link %}
       href="{{ include.link | relative_url | uri_escape }}"
+      aria-label="{{ alt }}"
     {% endif %}
     class="figure-image"
-    aria-label="{{ include.caption | default: "figure link" | regex_strip }}"
   >
     <img
       src="{{ include.image | relative_url | uri_escape }}"
@@ -12,7 +15,7 @@
         width: {{ include.width | default: "auto" }};
         max-height: {{ include.height | default: "unset" }};
       "
-      alt="{{ include.caption | default: "figure image" | regex_strip }}"
+      alt="{{ alt }}"
       loading="lazy"
       {% include fallback.html %}
     >

@@ -23,5 +23,8 @@ jobs:
     secrets: inherit
 
   build-site:
+    # still run if citations fail to update (e.g. a lookup service is down);
+    # the site is then built with the last saved citations
+    if: ${{ !cancelled() }}
     needs: update-citations
     uses: ./.github/workflows/build-site.yaml
