@@ -14,6 +14,9 @@ Course and workshop materials from Thomas Bury, free to download.
 
 Handwritten lecture notes. Students in any section are welcome to use them.
 
+<details markdown="1">
+<summary>Lecture notes (17 lectures)</summary>
+
 - [Lecture 1: Antiderivatives and initial value problems]({{ 'uploads/math7b/lecture_01.pdf' | relative_url }})
 - [Lecture 2: Riemann sums and the definite integral]({{ 'uploads/math7b/lecture_02.pdf' | relative_url }})
 - [Lecture 3: Properties of the definite integral and the fundamental theorem of calculus]({{ 'uploads/math7b/lecture_03.pdf' | relative_url }})
@@ -32,9 +35,14 @@ Handwritten lecture notes. Students in any section are welcome to use them.
 - [Lecture 16: Equilibria and stability (worksheet)]({{ 'uploads/math7b/lecture_16.pdf' | relative_url }})
 - [Lecture 17: Stability and long-term behavior (worksheet)]({{ 'uploads/math7b/lecture_17.pdf' | relative_url }})
 
+</details>
+
 ## Math 46, Introduction to Ordinary Differential Equations, UC Riverside (Winter 2026)
 
 Handwritten lecture notes, following *[Elementary Differential Equations](https://digitalcommons.trinity.edu/mono/9/)* by William F. Trench (free online). Students in any section are welcome to use them.
+
+<details markdown="1">
+<summary>Lecture notes (27 lectures)</summary>
 
 - [Lecture 1: Introduction: why study differential equations?]({{ 'uploads/math46/lecture_01.pdf' | relative_url }})
 - [Lecture 2: Terminology and initial value problems]({{ 'uploads/math46/lecture_02.pdf' | relative_url }})
@@ -63,6 +71,8 @@ Handwritten lecture notes, following *[Elementary Differential Equations](https:
 - [Lecture 25: Applications: pendulum and damped spring-mass systems]({{ 'uploads/math46/lecture_25.pdf' | relative_url }})
 - [Lecture 26: Forced oscillations and resonance]({{ 'uploads/math46/lecture_26.pdf' | relative_url }})
 - [Lecture 27: Final exam review]({{ 'uploads/math46/lecture_27.pdf' | relative_url }})
+
+</details>
 
 ## Workshop: Interactive data visualisation in Python
 - [Github repository](https://github.com/ThomasMBury/workshop_datavis_python)
