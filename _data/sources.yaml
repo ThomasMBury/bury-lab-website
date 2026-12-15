@@ -4,6 +4,7 @@
 # --- papers not on ORCID yet
 - id: doi:10.1161/circresaha.125.328073
 - id: doi:10.1371/journal.pcbi.1013935
+  image: images/diagne_ploscb_26.png
 - id: arxiv:2509.02201
   publisher: arXiv (preprint)
 

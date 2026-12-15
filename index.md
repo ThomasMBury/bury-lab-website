@@ -44,11 +44,11 @@ Climate record: [Hughen et al. (2000)](https://doi.org/10.1126/science.290.5498.
 
 ## Featured publications
 
-{% include citation.html lookup="doi:10.1073/pnas.2106140118" style="rich" %}
+{% include citation.html lookup="doi:10.1371/journal.pcbi.1013935" style="rich" %}
 {% include citation.html lookup="doi:10.1038/s41467-023-42020-z" style="rich" %}
 {% include citation.html lookup="doi:10.1103/PhysRevLett.130.028401" style="rich" %}
-{% include citation.html lookup="doi:10.1161/circresaha.125.328073" style="rich" %}
-{% include citation.html lookup="doi:10.1371/journal.pcbi.1013935" style="rich" %}
+{% include citation.html lookup="doi:10.1073/pnas.2106140118" style="rich" %}
+{% include citation.html lookup="doi:10.1371/journal.pcbi.1007000" style="rich" %}
 
 {% include button.html link="publications" text="All publications" icon="fa-solid fa-arrow-right" flip=true style="bare" %}
 {:.center}
