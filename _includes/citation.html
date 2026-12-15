@@ -84,8 +84,10 @@
             }}
           </div>
         {% endif %}
+      {% endif %}
 
-        {% if citation.buttons.size > 0 %}
+      {% comment %} buttons show in every style, not only "rich" {% endcomment %}
+      {% if citation.buttons.size > 0 %}
           <div class="citation-buttons">
             {% for button in citation.buttons %}
               {%
@@ -100,6 +102,7 @@
           </div>
         {% endif %}
 
+      {% if include.style == "rich" %}
         {% if citation.tags.size > 0 or citation.repo %}
           {% include tags.html tags=citation.tags repo=citation.repo %}
         {% endif %}

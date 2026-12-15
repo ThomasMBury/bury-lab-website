@@ -221,6 +221,11 @@ data:
   text: Data
   tooltip: Data
 
+slides:
+  icon: fa-solid fa-person-chalkboard
+  text: Slides
+  tooltip: Slides
+
 package:
   icon: fa-solid fa-box
   text: Package

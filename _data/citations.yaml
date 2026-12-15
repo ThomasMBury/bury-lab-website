@@ -216,6 +216,9 @@
   - type: source
     text: Code
     link: https://github.com/ThomasMBury/deep-early-warnings-pnas
+  - type: slides
+    text: Slides
+    link: uploads/bury_pnas_21/slides.pdf
   - type: article
     text: The Independent
     link: https://www.independent.co.uk/climate-change/news/climate-tipping-points-artificial-intelligence-b1925735.html
@@ -238,6 +241,10 @@
   orcid: 0000-0003-1595-9444
   plugin: orcid.py
   file: orcid.yaml
+  buttons:
+  - type: slides
+    text: Slides
+    link: uploads/bury_chaos_20/slides.pdf
 - id: doi:10.1098/rsif.2020.0482
   title: Detecting and distinguishing tipping points using spectral early warning
     signals
@@ -251,6 +258,13 @@
   orcid: 0000-0003-1595-9444
   plugin: orcid.py
   file: orcid.yaml
+  buttons:
+  - type: source
+    text: Code
+    link: https://github.com/ThomasMBury/ewstools
+  - type: slides
+    text: Slides
+    link: uploads/bury_interface_20/slides.pdf
 - id: doi:10.1371/journal.pcbi.1007000
   title: Charting pathways to climate change mitigation in a coupled socio-climate
     model
@@ -266,6 +280,9 @@
   file: sources.yaml
   image: images/bury_ploscb_19.png
   buttons:
+  - type: source
+    text: Code
+    link: https://github.com/ThomasMBury/socio_climate_model
   - type: article
     text: The Globe and Mail
     link: https://www.theglobeandmail.com/canada/article-changes-in-individual-human-behaviour-can-help-mitigate-climate-change/
