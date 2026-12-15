@@ -5,7 +5,7 @@ title: Home
 # Anticipating tipping points
 
 Hearts, ecosystems and the climate can all change suddenly, often with little visible warning.
-The Bury Lab develops mathematics and machine learning to understand these transitions and to detect them before they happen.
+The Bury Lab develops mathematics and machine learning to understand these transitions and to determine when they can be anticipated.
 We are based in the [Department of Mathematics](https://mathdept.ucr.edu/) at the University of California, Riverside.
 
 {% include button.html link="research" text="Our research" icon="fa-solid fa-arrow-right" flip=true %}
@@ -17,27 +17,27 @@ We are based in the [Department of Mathematics](https://mathdept.ucr.edu/) at th
 ## What we work on
 
 {% capture text %}
-How can we tell that a system is close to a sudden change? We combine the theory of bifurcations with deep learning to build early warning signals that work across very different systems.
+How can we tell that a system is close to a sudden change? We combine the theory of bifurcations with deep learning to develop early warning signals, and study when they can be relied on.
 
 {% include button.html link="research/#early-warning-signals" text="Early warning signals" icon="fa-solid fa-arrow-right" flip=true style="bare" %}
 {% endcapture %}
-{% include feature.html image="images/theme-tipping.png" link="research/#early-warning-signals" title="Early warning signals for tipping points" text=text %}
+{% include feature.html image="images/theme-ews.jpg" link="research/#early-warning-signals" title="Early warning signals for tipping points" text=text %}
 
 {% capture text %}
 Dangerous heart rhythms are changes in the dynamics of an excitable medium. With cardiologists and physiologists, we use mathematical models and patient recordings to explain how arrhythmias arise.
 
 {% include button.html link="research/#cardiac-dynamics" text="Cardiac dynamics" icon="fa-solid fa-arrow-right" flip=true style="bare" %}
 {% endcapture %}
-{% include feature.html image="images/theme-cardiac.jpg" link="research/#cardiac-dynamics" title="Dynamics of cardiac arrhythmia" flip=true text=text %}
+{% include feature.html image="images/theme-cardiac.jpg" link="research/#cardiac-dynamics" title="Cardiac dynamics and arrhythmia" flip=true text=text %}
 
 {% capture text %}
-Human behavior shapes the climate and the spread of disease, and responds to them in turn. We model these feedbacks to understand how social change alters the path a system takes.
+Which mechanisms produce the behavior of a living system? We build mathematical models of the underlying biological processes and test them against experiments, from single heart cells to whole tissue.
 
-{% include button.html link="research/#human-environment-systems" text="Human-environment systems" icon="fa-solid fa-arrow-right" flip=true style="bare" %}
+{% include button.html link="research/#mathematical-biology" text="Mathematical biology" icon="fa-solid fa-arrow-right" flip=true style="bare" %}
 {% endcapture %}
-{% include feature.html image="images/theme-climate.png" link="research/#human-environment-systems" title="Human-environment systems" text=text %}
+{% include feature.html image="images/theme-mathbio.png" link="research/#mathematical-biology" title="Mathematical biology" text=text %}
 
-ECG image: record 52, [Sudden Cardiac Death Holter Database](https://physionet.org/content/sddb/), PhysioNet.
+Climate record: [Hughen et al. (2000)](https://doi.org/10.1126/science.290.5498.1951), as analysed in [Bury et al. (2021)](https://doi.org/10.1073/pnas.2106140118). ECG image: record 52, [Sudden Cardiac Death Holter Database](https://physionet.org/content/sddb/), PhysioNet. Cell images: adapted from [Diagne et al. (2026)](https://doi.org/10.1371/journal.pcbi.1013935), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 {:.center}
 
 {% include section.html %}
