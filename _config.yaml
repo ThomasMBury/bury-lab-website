@@ -6,6 +6,9 @@ header: images/background.jpg
 footer: images/background.jpg
 proofer: false
 
+# visitor statistics (see _includes/analytics.html); set to your GoatCounter code
+# goatcounter: thomasbury
+
 # site social media and other links
 links:
   email: tbury@ucr.edu

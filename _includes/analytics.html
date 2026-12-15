@@ -1,3 +1,8 @@
-<!--
-  put your analytics (e.g. Google Analytics) tracking code here
--->
+{% comment %}
+  Privacy-friendly visitor statistics with GoatCounter (no cookies, no consent banner).
+  Set `goatcounter: <code>` in _config.yaml to enable; counts go to https://<code>.goatcounter.com.
+  Local previews (jekyll serve) are not counted.
+{% endcomment %}
+{% if site.goatcounter and jekyll.environment == "production" %}
+  <script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+{% endif %}
